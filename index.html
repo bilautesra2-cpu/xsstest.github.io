@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XSS Vulnerable Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 40px;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px 0;
+      width: 100%;
+      font-size: 16px;
+    }
+    #output {
+      margin-top: 20px;
+      padding: 10px;
+      background: #eef;
+      border-radius: 5px;
+      min-height: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Vulnerable XSS Demo</h2>
+    <p>Masukkan teks apapun, dan halaman akan menampilkannya kembali tanpa filter.</p>
+
+    <input type="text" id="inputText" placeholder="Masukkan teks..." />
+    <button onclick="vulnDisplay()">Tampilkan</button>
+
+    <div id="output"></div>
+  </div>
+
+  <script>
+    function vulnDisplay() {
+      const text = document.getElementById('inputText').value;
+
+      // VULNERABILITY: langsung memasukkan input user ke innerHTML
+      document.getElementById('output').innerHTML = text;
+    }
+  </script>
+</body>
+</html>
